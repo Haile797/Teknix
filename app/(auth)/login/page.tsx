@@ -22,8 +22,18 @@ export default function LoginPage() {
 
     if (res?.error) {
       setError("Sai email hoặc mật khẩu")
+      return
+    }
+
+    // Fetch session để lấy role
+    const sessionRes = await fetch("/api/auth/session")
+    const session = await sessionRes.json()
+    const role = session?.user?.role
+
+    if (role === "ADMIN") {
+      router.push("/admin")
     } else {
-      router.push("/") // Chuyển hướng sau khi login
+      router.push("/")
     }
   }
 

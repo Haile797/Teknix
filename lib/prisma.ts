@@ -1,13 +1,11 @@
-import { PrismaClient } from '@prisma/client'
+import { PrismaClient } from "../prisma/generated/client"; // path tới folder Prisma generate thực tế
 
-// Singleton để tránh tạo nhiều instance trong serverless
+// Singleton để tránh tạo nhiều instance
 declare global {
-  // Dùng typeof PrismaClient để TypeScript hiểu đây là type của instance
-  var prisma: PrismaClient | undefined
+  var prisma: PrismaClient | undefined;
 }
 
-const prisma = global.prisma || new PrismaClient()
+const prisma = global.prisma || new PrismaClient();
+if (process.env.NODE_ENV !== "production") global.prisma = prisma;
 
-if (process.env.NODE_ENV !== 'production') global.prisma = prisma
-
-export default prisma
+export default prisma;
